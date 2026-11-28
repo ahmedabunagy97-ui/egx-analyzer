@@ -112,7 +112,7 @@ async function load(manual){
  $('stat').textContent='جاري التحديث...';
  try{
   const ctl=new AbortController();setTimeout(()=>ctl.abort(),12000);
-  const r=await fetch('https://scanner.tradingview.com/egypt/scan',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({filter:[],columns:COLS,sort:{sortBy:"market_cap_basic",sortOrder:"desc"},range:[0,400]})});
+  const r=await fetch('https://scanner.tradingview.com/egypt/scan',{method:'POST',signal:ctl.signal,headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify({filter:[],columns:COLS,sort:{sortBy:"market_cap_basic",sortOrder:"desc"},range:[0,400]})});
   const j=await r.json();
   if(!j.data||!j.data.length)throw 0;
   S.data=j.data.map(x=>mk(x.d)).filter(s=>s.close!=null);S.live=true;S.t=new Date();
